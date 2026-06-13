@@ -1,0 +1,171 @@
+/*
+ * App Global CSS — F1 Fan Hub
+ * Design inspired by formula1.com
+ */
+
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/palettes/dark.always.css';
+
+// ─── GLOBAL F1 DESIGN SYSTEM ─────────────────────────────────
+
+* { box-sizing: border-box; }
+
+body, ion-app {
+  font-family: 'Titillium Web', 'Inter', sans-serif;
+  background: #15151e;
+  color: #fff;
+}
+
+// ─── TYPOGRAPHY ───────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+// Utility: Screen-reader only
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  border: 0 !important;
+}
+
+// ─── ION-TOOLBAR ──────────────────────────────────────────────
+ion-toolbar[color="dark"] {
+  --background: #08080f;
+  --border-color: transparent;
+  border-bottom: 2px solid #e10600;
+}
+
+// ─── ION-TAB-BAR ──────────────────────────────────────────────
+ion-tab-bar {
+  --background: #08080f;
+  border-top: 2px solid #e10600;
+  height: 62px;
+
+  ion-tab-button {
+    --color: #6b6b7b;
+    --color-selected: #e10600;
+
+    ion-label {
+      font-family: 'Titillium Web', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// ─── GLOBAL CARD ──────────────────────────────────────────────
+.f1-global-card {
+  background: #1e1e2a;
+  border-radius: 4px;
+  border-left: 4px solid #e10600;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+
+// ─── ION-SEGMENT ──────────────────────────────────────────────
+ion-segment {
+  --background: #08080f;
+  padding: 2px 0;
+}
+
+ion-segment-button {
+  --color: #6b6b7b;
+  --color-checked: #fff;
+  --indicator-color: #e10600;
+  --border-radius: 0;
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+// ─── ION-TITLE ────────────────────────────────────────────────
+ion-title {
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+// ─── SHARED FORM STYLES ───────────────────────────────────────
+.f1-page-content {
+  --background: #15151e;
+}
+
+.f1-auth-page {
+  --background: radial-gradient(ellipse at top, #1a0a0a 0%, #15151e 60%);
+}
+
+.f1-input {
+  --background: #1e1e2a;
+  --color: #fff;
+  --placeholder-color: #6b6b7b;
+  --border-radius: 3px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  border: 1px solid #2e2e3e;
+  border-radius: 3px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+
+  &.ion-focused {
+    border-color: #e10600;
+  }
+}
+
+.f1-btn-primary {
+  --background: #e10600;
+  --background-hover: #c00500;
+  --background-activated: #a00400;
+  --border-radius: 3px;
+  --color: #fff;
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  height: 52px;
+  box-shadow: 0 0 20px rgba(225, 6, 0, 0.3);
+}
+
+.f1-btn-outline {
+  --background: transparent;
+  --background-hover: rgba(225, 6, 0, 0.1);
+  --border-radius: 3px;
+  --border-color: #e10600;
+  --border-width: 1px;
+  --border-style: solid;
+  --color: #e10600;
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}

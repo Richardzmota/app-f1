@@ -1,0 +1,39 @@
+<ion-header class="app-header">
+  <ion-toolbar color="dark">
+    <ion-title>F1 Fan Hub</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="logout-button" (click)="logout()" aria-label="Sair da conta">
+        <ion-icon slot="icon-only" name="log-out-outline" aria-hidden="true"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-tabs>
+  <ion-tab-bar slot="bottom" color="dark">
+    <ion-tab-button tab="agenda" href="/tabs/agenda" aria-label="Agenda de corridas">
+      <ion-icon name="calendar" aria-hidden="true"></ion-icon>
+      <ion-label>Agenda</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="classificacao" href="/tabs/classificacao" aria-label="Classificacao de pilotos e equipes">
+      <ion-icon name="trophy" aria-hidden="true"></ion-icon>
+      <ion-label>Tabela</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="noticias" href="/tabs/noticias" aria-label="Noticias da Formula 1">
+      <ion-icon name="newspaper" aria-hidden="true"></ion-icon>
+      <ion-label>News</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="campeoes" href="/tabs/campeoes" aria-label="Historico de campeoes">
+      <ion-icon name="medal" aria-hidden="true"></ion-icon>
+      <ion-label>Historia</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="pistas" href="/tabs/pistas" aria-label="Circuitos da temporada">
+      <ion-icon name="map" aria-hidden="true"></ion-icon>
+      <ion-label>Pistas</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

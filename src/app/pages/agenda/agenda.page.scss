@@ -1,0 +1,88 @@
+.f1-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.f1-content {
+  --background: #15151e; /* Asfalto escuro da F1 */
+}
+
+.f1-races {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.f1-card {
+  margin: 0;
+  border-radius: 12px;
+  background: #1e1e24;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border-left: 4px solid #e10600; /* F1 Red */
+  transition: transform 0.2s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.completed {
+    border-left-color: #555;
+    opacity: 0.85;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .round-badge {
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-weight: bold;
+  }
+
+  .date-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+    color: #aaa;
+    
+    ion-icon {
+      font-size: 1.1rem;
+    }
+  }
+
+  .race-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.3rem;
+  }
+
+  ion-card-content {
+    padding-top: 0;
+
+    .circuit-info, .winner-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      color: #ddd;
+
+      ion-icon {
+        font-size: 1.2rem;
+      }
+    }
+
+    .winner-info {
+      color: #ffd700;
+      strong {
+        color: #fff;
+      }
+    }
+  }
+}

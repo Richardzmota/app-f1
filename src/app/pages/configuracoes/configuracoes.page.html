@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Configurações</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="config-content ion-padding">
+
+  <section aria-label="Configurações de conta">
+    <h2 class="section-title">Conta</h2>
+    <ion-list class="config-list" aria-label="Opções de conta">
+      <ion-item class="config-item" routerLink="/perfil" button detail="true" aria-label="Ir para meu perfil">
+        <ion-icon name="person-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Meu Perfil</h3>
+          <p>Visualizar e editar dados</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </section>
+
+  <section aria-label="Configurações de notificações">
+    <h2 class="section-title">Notificações</h2>
+    <ion-list class="config-list">
+      <ion-item class="config-item" lines="none" aria-label="Notificações push - {{ notificacoes ? 'ativadas' : 'desativadas' }}">
+        <ion-icon name="notifications-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Notificações Push</h3>
+          <p>Alertas de corrida e resultados</p>
+        </ion-label>
+        <ion-toggle
+          [(ngModel)]="notificacoes"
+          color="danger"
+          slot="end"
+          [attr.aria-label]="'Notificações push ' + (notificacoes ? 'ativadas' : 'desativadas')"
+          [attr.aria-checked]="notificacoes"
+          role="switch"
+        ></ion-toggle>
+      </ion-item>
+
+      <ion-item class="config-item" lines="none" aria-label="Atualizações ao vivo - {{ atualizacoes ? 'ativadas' : 'desativadas' }}">
+        <ion-icon name="contrast-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Resultados em Tempo Real</h3>
+          <p>Atualização automática durante corridas</p>
+        </ion-label>
+        <ion-toggle
+          [(ngModel)]="atualizacoes"
+          color="danger"
+          slot="end"
+          [attr.aria-label]="'Resultados em tempo real ' + (atualizacoes ? 'ativados' : 'desativados')"
+          [attr.aria-checked]="atualizacoes"
+          role="switch"
+        ></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </section>
+
+  <section aria-label="Configurações de aparência">
+    <h2 class="section-title">Aparência</h2>
+    <ion-list class="config-list">
+      <ion-item class="config-item" lines="none" aria-label="Modo escuro - {{ modoEscuro ? 'ativado' : 'desativado' }}">
+        <ion-icon name="contrast-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Modo Escuro</h3>
+          <p>Tema escuro inspirado na pista</p>
+        </ion-label>
+        <ion-toggle
+          [(ngModel)]="modoEscuro"
+          color="danger"
+          slot="end"
+          [attr.aria-label]="'Modo escuro ' + (modoEscuro ? 'ativado' : 'desativado')"
+          [attr.aria-checked]="modoEscuro"
+          role="switch"
+        ></ion-toggle>
+      </ion-item>
+    </ion-list>
+  </section>
+
+  <section aria-label="Informações do aplicativo">
+    <h2 class="section-title">Sobre</h2>
+    <ion-list class="config-list">
+      <ion-item class="config-item" button detail="true" aria-label="Termos e privacidade">
+        <ion-icon name="shield-checkmark-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Privacidade & Termos</h3>
+          <p>Política de privacidade</p>
+        </ion-label>
+      </ion-item>
+      <ion-item class="config-item" lines="none" aria-label="Versão do aplicativo">
+        <ion-icon name="information-circle-outline" slot="start" aria-hidden="true" class="item-icon"></ion-icon>
+        <ion-label>
+          <h3>Versão</h3>
+          <p>F1 Fan Hub v1.0.0</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </section>
+
+</ion-content>

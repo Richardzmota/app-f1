@@ -1,0 +1,88 @@
+.f1-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.f1-content { --background: #15151e; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); border: 0;
+}
+
+.timeline {
+  padding: 16px 0;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 56px 24px 1fr;
+  gap: 0 12px;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.year-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
+  color: #e10600;
+  text-align: right;
+  padding-top: 12px;
+}
+
+.timeline-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e10600;
+    margin-top: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(225, 6, 0, 0.5);
+  }
+
+  .line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(180deg, #e10600, #2a2a35);
+    min-height: 30px;
+    margin-top: 4px;
+  }
+}
+
+.champ-card {
+  background: #1e1e24;
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  .trophy-icon { font-size: 1.6rem; }
+
+  .champ-info {
+    .driver-name {
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .team-name {
+      color: #888;
+      font-size: 0.83rem;
+      font-family: 'Inter', sans-serif;
+      margin: 2px 0 0;
+    }
+  }
+}

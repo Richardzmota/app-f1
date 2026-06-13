@@ -1,0 +1,93 @@
+.f1-title { font-family: 'Inter', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.f1-content { --background: #15151e; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+.pistas-list { display: flex; flex-direction: column; gap: 12px; }
+
+.pista-card {
+  background: #1e1e24;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-left: 4px solid #e10600;
+  transition: box-shadow 0.3s;
+
+  &.expanded { box-shadow: 0 8px 24px rgba(225, 6, 0, 0.2); }
+}
+
+.pista-header {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+
+  &:focus { outline: 2px solid #e10600; }
+
+  .pista-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .flag-emoji { font-size: 1.8rem; }
+
+    .pista-name {
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .pista-country {
+      color: #888;
+      font-size: 0.83rem;
+      font-family: 'Inter', sans-serif;
+      margin: 2px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      ion-icon { font-size: 0.9rem; }
+    }
+  }
+
+  .expand-icon {
+    color: #e10600;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+}
+
+.pista-details {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+
+  .pista-card.expanded & {
+    max-height: 200px;
+    padding: 0 16px 16px;
+  }
+
+  [aria-hidden='false'] & { display: block; }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #2a2a35;
+
+    &:last-child { border-bottom: none; }
+    &.highlight { color: #ffd700; }
+
+    ion-icon { font-size: 1rem; color: #888; }
+    .detail-label { color: #888; font-size: 0.85rem; font-family: 'Inter', sans-serif; }
+    .detail-value { color: #fff; font-weight: 700; font-size: 0.9rem; font-family: 'Inter', sans-serif; margin-left: auto; }
+  }
+}

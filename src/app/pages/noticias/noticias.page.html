@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">FIA News</ion-title>
+    <ion-button slot="end" fill="clear" (click)="goConfig()" aria-label="Acessar configurações">
+      <ion-icon name="settings-outline" color="light" aria-hidden="true"></ion-icon>
+    </ion-button>
+    <ion-button slot="end" fill="clear" (click)="goProfile()" aria-label="Acessar perfil">
+      <ion-icon name="person-circle-outline" color="light" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="f1-content ion-padding">
+  <h1 class="sr-only">Notícias da FIA e Fórmula 1</h1>
+
+  <div class="news-feed" role="feed" aria-label="Feed de notícias">
+    <article *ngFor="let n of noticias" class="news-card"
+      [attr.aria-label]="n.title">
+
+      <div class="news-header">
+        <span class="fia-badge" aria-label="Fonte: FIA">FIA OFFICIAL</span>
+        <time [attr.datetime]="n.date" class="news-date">{{ n.date | date:'dd MMM yyyy' }}</time>
+      </div>
+
+      <h2 class="news-title">{{ n.title }}</h2>
+      <p class="news-summary">{{ n.summary }}</p>
+
+      <div class="news-footer">
+        <button class="read-more-btn" aria-label="Ler mais sobre: {{ n.title }}">
+          Ler mais →
+        </button>
+      </div>
+    </article>
+  </div>
+</ion-content>

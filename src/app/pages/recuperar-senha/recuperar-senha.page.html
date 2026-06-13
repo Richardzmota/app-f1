@@ -1,0 +1,103 @@
+<ion-content class="auth-content" [fullscreen]="true">
+  <div class="auth-container">
+
+    <div class="page-header">
+      <div class="key-icon" aria-hidden="true">🔑</div>
+      <h1>Recuperar Senha</h1>
+      <p>{{ etapa === 1 ? 'Informe seu e-mail cadastrado' : 'Defina uma nova senha' }}</p>
+    </div>
+
+    <!-- Etapa 1: verificar email -->
+    <form *ngIf="etapa === 1" (ngSubmit)="verificarEmail()" class="form-card" aria-label="Formulário de verificação de e-mail">
+
+      <div class="step-indicator" aria-label="Etapa 1 de 2: verificar e-mail">
+        <span class="step active" aria-current="step">1</span>
+        <div class="step-line"></div>
+        <span class="step">2</span>
+      </div>
+
+      <div class="input-group">
+        <label for="email-rec-input" class="input-label">E-mail cadastrado</label>
+        <ion-input
+          id="email-rec-input"
+          name="email"
+          type="email"
+          placeholder="seu@email.com"
+          [(ngModel)]="email"
+          required
+          autocomplete="email"
+          aria-label="E-mail para recuperação de senha"
+          aria-required="true"
+          class="f1-input"
+        ></ion-input>
+      </div>
+
+      <ion-button expand="block" type="submit" class="f1-btn" aria-label="Verificar e-mail">
+        Continuar
+      </ion-button>
+
+      <div class="footer-links">
+        <a routerLink="/login" aria-label="Voltar para o login">← Voltar ao login</a>
+      </div>
+    </form>
+
+    <!-- Etapa 2: nova senha -->
+    <form *ngIf="etapa === 2" (ngSubmit)="redefinir()" class="form-card" aria-label="Formulário de redefinição de senha">
+
+      <div class="step-indicator" aria-label="Etapa 2 de 2: nova senha">
+        <span class="step done">✓</span>
+        <div class="step-line done"></div>
+        <span class="step active" aria-current="step">2</span>
+      </div>
+
+      <p class="email-confirm" role="status">Redefinindo senha para: <strong>{{ email }}</strong></p>
+
+      <div class="input-group">
+        <label for="nova-senha-input" class="input-label">Nova senha</label>
+        <div class="password-wrapper">
+          <ion-input
+            id="nova-senha-input"
+            name="novaSenha"
+            [type]="showSenha ? 'text' : 'password'"
+            placeholder="••••••••"
+            [(ngModel)]="novaSenha"
+            required
+            autocomplete="new-password"
+            aria-label="Nova senha"
+            aria-required="true"
+            class="f1-input"
+          ></ion-input>
+          <button type="button" class="eye-btn" (click)="showSenha = !showSenha"
+            [attr.aria-label]="showSenha ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showSenha ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmar-senha-input" class="input-label">Confirmar nova senha</label>
+        <ion-input
+          id="confirmar-senha-input"
+          name="confirmarSenha"
+          type="password"
+          placeholder="••••••••"
+          [(ngModel)]="confirmarSenha"
+          required
+          autocomplete="new-password"
+          aria-label="Confirmar nova senha"
+          aria-required="true"
+          class="f1-input"
+        ></ion-input>
+      </div>
+
+      <ion-button expand="block" type="submit" class="f1-btn" [disabled]="loading" aria-label="Redefinir senha">
+        <ion-spinner *ngIf="loading" name="crescent" aria-hidden="true"></ion-spinner>
+        <span *ngIf="!loading">
+          <ion-icon name="key-outline" aria-hidden="true"></ion-icon>
+          Redefinir Senha
+        </span>
+      </ion-button>
+    </form>
+
+  </div>
+</ion-content>

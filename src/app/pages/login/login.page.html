@@ -1,0 +1,93 @@
+<ion-content class="f1-auth-page" [fullscreen]="true">
+  <div class="login-wrapper">
+
+    <!-- ── HERO HEADER ─────────────────────────────────── -->
+    <div class="f1-hero" role="banner">
+      <div class="f1-hero-stripe" aria-hidden="true"></div>
+      <div class="f1-hero-logo" aria-label="Fórmula 1 Fan Hub">
+        <span class="f1-text">F1</span>
+        <div class="logo-lines" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <p class="f1-hero-sub" aria-hidden="true">FAN HUB — 2026</p>
+    </div>
+
+    <!-- ── FORM CARD ───────────────────────────────────── -->
+    <div class="login-card" role="main">
+      <h1 class="login-heading">Acesse sua conta</h1>
+      <div class="heading-underline" aria-hidden="true"></div>
+
+      <form (ngSubmit)="entrar()" #loginForm="ngForm" aria-label="Formulário de login">
+
+        <div class="field-group">
+          <label for="email-input" class="field-label">E-MAIL</label>
+          <ion-input
+            id="email-input"
+            name="email"
+            type="email"
+            placeholder="seu@email.com"
+            [(ngModel)]="email"
+            required
+            autocomplete="email"
+            aria-label="Campo de e-mail"
+            aria-required="true"
+            class="f1-input"
+          ></ion-input>
+        </div>
+
+        <div class="field-group">
+          <label for="senha-input" class="field-label">SENHA</label>
+          <div class="pw-wrapper">
+            <ion-input
+              id="senha-input"
+              name="senha"
+              [type]="showSenha ? 'text' : 'password'"
+              placeholder="••••••••"
+              [(ngModel)]="senha"
+              required
+              autocomplete="current-password"
+              aria-label="Campo de senha"
+              aria-required="true"
+              class="f1-input"
+            ></ion-input>
+            <button
+              type="button"
+              class="pw-toggle"
+              (click)="showSenha = !showSenha"
+              [attr.aria-label]="showSenha ? 'Ocultar senha' : 'Mostrar senha'">
+              <ion-icon [name]="showSenha ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+          <a routerLink="/recuperar-senha" class="forgot-link" aria-label="Recuperar senha esquecida">Esqueceu a senha?</a>
+        </div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="f1-btn-primary"
+          [disabled]="loading"
+          aria-label="Entrar no aplicativo">
+          <ion-spinner *ngIf="loading" name="crescent" aria-hidden="true"></ion-spinner>
+          <span *ngIf="!loading">ENTRAR</span>
+        </ion-button>
+
+      </form>
+
+      <div class="divider" aria-hidden="true"><span>ou</span></div>
+
+      <div class="register-cta">
+        <p>Ainda não é fã registrado?</p>
+        <ion-button expand="block" fill="outline" class="f1-btn-outline" routerLink="/cadastro" aria-label="Criar nova conta">
+          CRIAR CONTA
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- ── FOOTER ──────────────────────────────────────── -->
+    <footer class="login-footer" role="contentinfo">
+      <p>© 2026 F1 Fan Hub. Dados para fins educacionais.</p>
+    </footer>
+
+  </div>
+</ion-content>

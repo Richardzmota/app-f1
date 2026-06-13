@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Classificação</ion-title>
+  </ion-toolbar>
+  <ion-toolbar color="dark">
+    <ion-segment [value]="segment" (ionChange)="segmentChanged($event)" color="danger">
+      <ion-segment-button value="pilotos">
+        <ion-label>Pilotos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="equipes">
+        <ion-label>Construtores</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="f1-content ion-padding">
+  
+  <div *ngIf="segment === 'pilotos'" class="f1-list">
+    <ion-item *ngFor="let driver of drivers; let i = index" class="f1-item" lines="none">
+      <div slot="start" class="position" [class.podium]="i < 3">{{ i + 1 }}</div>
+      
+      <ion-label>
+        <h2>{{ driver.name }}</h2>
+        <p>{{ driver.team }}</p>
+      </ion-label>
+
+      <div slot="end" class="stats">
+        <div class="wins" *ngIf="driver.wins > 0">
+          <ion-icon name="trophy"></ion-icon>
+          <span>{{ driver.wins }}</span>
+        </div>
+        <ion-badge color="dark" class="points-badge">{{ driver.points }} pts</ion-badge>
+      </div>
+    </ion-item>
+  </div>
+
+  <div *ngIf="segment === 'equipes'" class="f1-list">
+    <ion-item *ngFor="let team of teams; let i = index" class="f1-item team-item" lines="none">
+      <div slot="start" class="position" [class.podium]="i < 3">{{ i + 1 }}</div>
+      
+      <ion-label>
+        <h2>{{ team.name }}</h2>
+        <p>{{ team.drivers.join(' / ') }}</p>
+      </ion-label>
+
+      <div slot="end" class="stats">
+        <ion-badge color="danger" class="points-badge">{{ team.points }} pts</ion-badge>
+      </div>
+    </ion-item>
+  </div>
+
+</ion-content>

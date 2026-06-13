@@ -1,0 +1,22 @@
+.app-header ion-toolbar {
+  --min-height: 52px;
+  --padding-start: 14px;
+  --padding-end: 8px;
+}
+
+.app-header ion-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.logout-button {
+  --border-radius: 999px;
+  --color: #ffffff;
+  width: 44px;
+  height: 44px;
+}
+
+.logout-button ion-icon {
+  font-size: 1.35rem;
+}

@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Circuitos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="f1-content ion-padding">
+  <h1 class="sr-only">Circuitos da Fórmula 1</h1>
+
+  <div class="pistas-list" role="list" aria-label="Lista de circuitos">
+    <div *ngFor="let p of pistas" class="pista-card" role="listitem"
+      [class.expanded]="expandido === p.name">
+
+      <button class="pista-header"
+        (click)="toggle(p.name)"
+        [attr.aria-expanded]="expandido === p.name"
+        [attr.aria-controls]="'pista-detail-' + p.name"
+        [attr.aria-label]="p.name + ' - ' + p.country + '. ' + (expandido === p.name ? 'Ocultar detalhes' : 'Ver detalhes')">
+
+        <div class="pista-title-group">
+          <span class="flag-emoji" aria-hidden="true">🏁</span>
+          <div>
+            <h2 class="pista-name">{{ p.name }}</h2>
+            <p class="pista-country">
+              <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+              {{ p.country }}
+            </p>
+          </div>
+        </div>
+
+        <span class="expand-icon" aria-hidden="true">{{ expandido === p.name ? '▲' : '▼' }}</span>
+      </button>
+
+      <div
+        class="pista-details"
+        [id]="'pista-detail-' + p.name"
+        [attr.aria-hidden]="expandido !== p.name"
+        role="region"
+        [attr.aria-label]="'Detalhes do circuito ' + p.name"
+      >
+        <div class="detail-row">
+          <ion-icon name="git-merge-outline" aria-hidden="true"></ion-icon>
+          <span class="detail-label">Extensão:</span>
+          <span class="detail-value">{{ p.length }}</span>
+        </div>
+        <div class="detail-row">
+          <ion-icon name="git-merge-outline" aria-hidden="true"></ion-icon>
+          <span class="detail-label">Curvas:</span>
+          <span class="detail-value">{{ p.corners }}</span>
+        </div>
+        <div class="detail-row highlight">
+          <ion-icon name="timer-outline" aria-hidden="true"></ion-icon>
+          <span class="detail-label">Recorde:</span>
+          <span class="detail-value">{{ p.record }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

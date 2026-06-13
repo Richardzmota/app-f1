@@ -1,0 +1,148 @@
+.auth-content { --background: #15151e; }
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px 24px 40px;
+  justify-content: center;
+}
+
+.page-header {
+  text-align: center;
+  padding: 24px 0 20px;
+
+  .f1-logo-sm {
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e10600, #ff4444);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  h1 {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    margin: 8px 0 4px;
+  }
+
+  p {
+    color: #888;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+  }
+}
+
+.form-card {
+  background: #1e1e24;
+  border-radius: 20px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-label {
+  color: #aaa;
+  font-size: 0.83rem;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.input-group { display: flex; flex-direction: column; }
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.f1-input {
+  --background: #2a2a35;
+  --color: #fff;
+  --placeholder-color: #666;
+  --border-radius: 10px;
+  --padding-start: 14px;
+  --padding-end: 44px;
+  --padding-top: 13px;
+  --padding-bottom: 13px;
+  border-radius: 10px;
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.termos-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -4px;
+
+  .f1-check {
+    --checkbox-background-checked: #e10600;
+    --border-color-checked: #e10600;
+    --checkmark-color: #fff;
+    flex-shrink: 0;
+  }
+
+  .termos-label {
+    color: #aaa;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+
+    a {
+      color: #e10600;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  }
+}
+
+.f1-btn {
+  --background: #e10600;
+  --background-hover: #c00500;
+  --border-radius: 10px;
+  --color: #fff;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  height: 50px;
+  margin-top: 4px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: #888;
+  font-size: 0.9rem;
+  font-family: 'Inter', sans-serif;
+
+  a {
+    color: #e10600;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:focus { outline: 2px solid #e10600; border-radius: 4px; }
+  }
+}

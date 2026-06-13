@@ -1,0 +1,63 @@
+.config-content { --background: #15151e; }
+
+.f1-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  color: #888;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 24px 0 8px 4px;
+}
+
+.config-list {
+  background: #1e1e24;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.config-item {
+  --background: #1e1e24;
+  --color: #fff;
+  --border-color: #2a2a35;
+
+  &::part(native) {
+    padding: 12px 16px;
+  }
+
+  .item-icon {
+    font-size: 1.4rem;
+    color: #e10600;
+    margin-right: 8px;
+  }
+
+  ion-label {
+    h3 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #fff;
+    }
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: #888;
+      margin-top: 2px;
+    }
+  }
+
+  ion-toggle {
+    --track-background: #2a2a35;
+    --track-background-checked: rgba(225, 6, 0, 0.3);
+    --handle-background: #888;
+    --handle-background-checked: #e10600;
+  }
+}

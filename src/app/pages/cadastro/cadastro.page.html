@@ -1,0 +1,77 @@
+<ion-content class="f1-auth-page" [fullscreen]="true">
+  <div class="auth-wrapper">
+
+    <div class="page-header" role="banner">
+      <div class="f1-hero-stripe" aria-hidden="true"></div>
+      <div class="back-nav">
+        <a routerLink="/login" class="back-link" aria-label="Voltar ao login">← Login</a>
+        <span class="f1-wordmark" aria-hidden="true">F1</span>
+      </div>
+      <h1 class="page-title">Criar Conta</h1>
+      <div class="heading-underline" aria-hidden="true"></div>
+      <p class="page-subtitle">Junte-se à comunidade de fãs da F1</p>
+    </div>
+
+    <form (ngSubmit)="cadastrar()" #form="ngForm" class="auth-card" aria-label="Formulário de cadastro">
+
+      <div class="field-group">
+        <label for="nome-input" class="field-label">NOME COMPLETO</label>
+        <ion-input id="nome-input" name="nome" type="text" placeholder="Seu nome"
+          [(ngModel)]="nome" required autocomplete="name"
+          aria-label="Nome completo" aria-required="true" class="f1-input"></ion-input>
+      </div>
+
+      <div class="field-group">
+        <label for="email-cad" class="field-label">E-MAIL</label>
+        <ion-input id="email-cad" name="email" type="email" placeholder="seu@email.com"
+          [(ngModel)]="email" required autocomplete="email"
+          aria-label="E-mail" aria-required="true" class="f1-input"></ion-input>
+      </div>
+
+      <div class="field-group">
+        <label for="senha-cad" class="field-label">SENHA (MÍN. 6 CARACTERES)</label>
+        <div class="pw-wrapper">
+          <ion-input id="senha-cad" name="senha" [type]="showSenha ? 'text' : 'password'" placeholder="••••••••"
+            [(ngModel)]="senha" required autocomplete="new-password"
+            aria-label="Senha" aria-required="true" class="f1-input"></ion-input>
+          <button type="button" class="pw-toggle" (click)="showSenha = !showSenha"
+            [attr.aria-label]="showSenha ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showSenha ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="conf-senha" class="field-label">CONFIRMAR SENHA</label>
+        <div class="pw-wrapper">
+          <ion-input id="conf-senha" name="confirmarSenha" [type]="showConfirm ? 'text' : 'password'" placeholder="••••••••"
+            [(ngModel)]="confirmarSenha" required autocomplete="new-password"
+            aria-label="Confirmar senha" aria-required="true" class="f1-input"></ion-input>
+          <button type="button" class="pw-toggle" (click)="showConfirm = !showConfirm"
+            [attr.aria-label]="showConfirm ? 'Ocultar confirmação' : 'Mostrar confirmação'">
+            <ion-icon [name]="showConfirm ? 'eye-off-outline' : 'eye-outline'" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="termos-row">
+        <ion-checkbox id="termos" [(ngModel)]="aceiteTermos" name="aceiteTermos"
+          aria-label="Aceitar termos de uso" class="f1-check"></ion-checkbox>
+        <label for="termos" class="termos-label">
+          Li e aceito os <a href="#" aria-label="Termos de uso">Termos de Uso</a>
+        </label>
+      </div>
+
+      <ion-button expand="block" type="submit" class="f1-btn-primary" [disabled]="loading" aria-label="Criar conta">
+        <ion-spinner *ngIf="loading" name="crescent" aria-hidden="true"></ion-spinner>
+        <span *ngIf="!loading">CRIAR CONTA</span>
+      </ion-button>
+
+      <div class="footer-links">
+        <span>Já tem conta?</span>
+        <a routerLink="/login" aria-label="Ir para login">Entrar</a>
+      </div>
+
+    </form>
+  </div>
+</ion-content>

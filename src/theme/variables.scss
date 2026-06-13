@@ -1,0 +1,56 @@
+// Ionic Variables and Theming
+// F1 Design System — Inspired by formula1.com
+
+// ─── FONTS ────────────────────────────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+// ─── CSS CUSTOM PROPERTIES ───────────────────────────────────
+:root {
+  // F1 Core Colors
+  --f1-red: #e10600;
+  --f1-red-dark: #c00500;
+  --f1-red-light: #ff3333;
+  --f1-black: #08080f;
+  --f1-asphalt: #15151e;
+  --f1-dark-card: #1e1e2a;
+  --f1-dark-surface: #252532;
+  --f1-border: #2e2e3e;
+  --f1-text: #ffffff;
+  --f1-text-muted: #a3a3b3;
+  --f1-text-subtle: #6b6b7b;
+
+  // Ionic overrides
+  --ion-font-family: 'Titillium Web', 'Inter', sans-serif;
+  --ion-background-color: #15151e;
+  --ion-background-color-rgb: 21, 21, 30;
+  --ion-text-color: #ffffff;
+  --ion-text-color-rgb: 255, 255, 255;
+
+  --ion-color-primary: #e10600;
+  --ion-color-primary-rgb: 225, 6, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c40600;
+  --ion-color-primary-tint: #e41a1a;
+
+  --ion-color-secondary: #ffffff;
+  --ion-color-secondary-rgb: 255, 255, 255;
+  --ion-color-secondary-contrast: #15151e;
+
+  --ion-color-dark: #15151e;
+  --ion-color-dark-rgb: 21, 21, 30;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-shade: #12121a;
+  --ion-color-dark-tint: #2c2c3a;
+
+  --ion-color-medium: #6b6b7b;
+  --ion-color-light: #2e2e3e;
+
+  --ion-toolbar-background: #08080f;
+  --ion-tab-bar-background: #08080f;
+  --ion-tab-bar-border-color: #2e2e3e;
+
+  --ion-card-background: #1e1e2a;
+  --ion-item-background: #1e1e2a;
+  --ion-border-color: #2e2e3e;
+}

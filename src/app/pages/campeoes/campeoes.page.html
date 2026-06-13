@@ -1,0 +1,33 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Campeões</ion-title>
+    <ion-button slot="end" fill="clear" (click)="goProfile()" aria-label="Acessar perfil">
+      <ion-icon name="person-circle-outline" color="light" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="f1-content ion-padding">
+  <h1 class="sr-only">Histórico de Campeões da Fórmula 1</h1>
+
+  <div class="timeline" role="list" aria-label="Linha do tempo de campeões mundiais">
+    <div *ngFor="let c of campeoes; let i = index" class="timeline-item" role="listitem"
+      [attr.aria-label]="'Campeão ' + c.year + ': ' + c.driver + ' pela equipe ' + c.team">
+
+      <div class="year-badge" aria-hidden="true">{{ c.year }}</div>
+
+      <div class="timeline-connector" aria-hidden="true">
+        <div class="dot"></div>
+        <div class="line" *ngIf="i < campeoes.length - 1"></div>
+      </div>
+
+      <div class="champ-card">
+        <div class="trophy-icon" aria-hidden="true">🏆</div>
+        <div class="champ-info">
+          <h2 class="driver-name">{{ c.driver }}</h2>
+          <p class="team-name">{{ c.team }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

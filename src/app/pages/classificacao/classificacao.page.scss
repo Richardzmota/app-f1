@@ -1,0 +1,89 @@
+.f1-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.f1-content {
+  --background: #15151e;
+}
+
+.f1-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.f1-item {
+  --background: #1e1e24;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  margin-bottom: 2px;
+  border-left: 3px solid transparent;
+
+  &::part(native) {
+    border-radius: 8px;
+  }
+
+  h2 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  p {
+    color: #aaa;
+    font-size: 0.9rem;
+  }
+
+  .position {
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: #555;
+    min-width: 40px;
+    text-align: center;
+    margin-right: 16px;
+
+    &.podium {
+      color: #e10600;
+    }
+  }
+
+  .stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    .wins {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #ffd700;
+      font-size: 0.85rem;
+      font-weight: bold;
+      
+      ion-icon {
+        font-size: 1rem;
+      }
+    }
+
+    .points-badge {
+      font-size: 1rem;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+  }
+}
+
+ion-segment {
+  background: #15151e;
+}
+
+ion-segment-button {
+  --color-checked: #fff;
+  --indicator-color: #e10600;
+  font-weight: 600;
+}

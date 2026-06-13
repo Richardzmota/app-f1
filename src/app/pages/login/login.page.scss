@@ -1,0 +1,252 @@
+.f1-auth-page {
+  --background: #0d0d14;
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #0d0d14 0%, #15151e 40%, #0d0d14 100%);
+}
+
+// ── HERO ──────────────────────────────────────────────────────
+.f1-hero {
+  position: relative;
+  text-align: center;
+  padding: 48px 24px 32px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at top center, rgba(225, 6, 0, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.f1-hero-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #e10600;
+}
+
+.f1-hero-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  .f1-text {
+    font-family: 'Titillium Web', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: -2px;
+    text-shadow: 0 0 60px rgba(225, 6, 0, 0.6);
+  }
+
+  .logo-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    span {
+      display: block;
+      height: 3px;
+      background: #e10600;
+      border-radius: 1px;
+
+      &:nth-child(1) { width: 40px; }
+      &:nth-child(2) { width: 30px; }
+      &:nth-child(3) { width: 20px; }
+    }
+  }
+}
+
+.f1-hero-sub {
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #6b6b7b;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+// ── FORM CARD ─────────────────────────────────────────────────
+.login-card {
+  flex: 1;
+  margin: 0 16px;
+  background: #1e1e2a;
+  border-radius: 4px;
+  padding: 28px 24px;
+  border-top: 4px solid #e10600;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.login-heading {
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: 0.5px;
+}
+
+.heading-underline {
+  width: 40px;
+  height: 3px;
+  background: #e10600;
+  margin-bottom: 24px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a3a3b3;
+  margin-bottom: 6px;
+}
+
+.pw-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.f1-input {
+  --background: #12121a;
+  --color: #fff;
+  --placeholder-color: #6b6b7b;
+  --border-radius: 3px;
+  --padding-start: 14px;
+  --padding-end: 50px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  border: 1px solid #2e2e3e;
+  border-radius: 3px;
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 1rem;
+  flex: 1;
+  transition: border-color 0.2s;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #6b6b7b;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+
+  &:focus { outline: 2px solid #e10600; border-radius: 3px; }
+  &:hover { color: #e10600; }
+}
+
+.forgot-link {
+  font-family: 'Titillium Web', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #a3a3b3;
+  text-decoration: none;
+  text-align: right;
+  margin-top: 6px;
+  transition: color 0.2s;
+
+  &:hover { color: #e10600; }
+  &:focus { outline: 2px solid #e10600; border-radius: 3px; }
+}
+
+.f1-btn-primary {
+  --background: #e10600;
+  --background-hover: #c00500;
+  --background-activated: #a00400;
+  --border-radius: 3px;
+  --color: #fff;
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  height: 52px;
+  margin-top: 8px;
+  box-shadow: 0 4px 20px rgba(225, 6, 0, 0.35);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2e2e3e;
+  }
+
+  span {
+    font-family: 'Titillium Web', sans-serif;
+    font-size: 0.75rem;
+    color: #6b6b7b;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+}
+
+.register-cta {
+  p {
+    font-family: 'Titillium Web', sans-serif;
+    color: #a3a3b3;
+    font-size: 0.88rem;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+}
+
+.f1-btn-outline {
+  --background: transparent;
+  --background-hover: rgba(225, 6, 0, 0.1);
+  --border-radius: 3px;
+  --border-color: #e10600;
+  --border-width: 1px;
+  --border-style: solid;
+  --color: #e10600;
+  font-family: 'Titillium Web', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  height: 48px;
+}
+
+.login-footer {
+  text-align: center;
+  padding: 20px 16px;
+  p {
+    font-family: 'Titillium Web', sans-serif;
+    font-size: 0.72rem;
+    color: #6b6b7b;
+    letter-spacing: 0.5px;
+  }
+}

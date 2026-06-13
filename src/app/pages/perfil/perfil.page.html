@@ -1,0 +1,119 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Meu Perfil</ion-title>
+    <ion-button slot="end" fill="clear" color="danger" (click)="sair()" aria-label="Sair da conta">
+      <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="perfil-content ion-padding">
+
+  <div *ngIf="usuario" class="perfil-container">
+
+    <!-- Avatar & nome -->
+    <div class="avatar-section" role="region" aria-label="Informações do perfil">
+      <div class="avatar-circle" aria-hidden="true">
+        {{ usuario.nome.charAt(0).toUpperCase() }}
+      </div>
+      <h2 class="user-name">{{ usuario.nome }}</h2>
+      <p class="user-email">{{ usuario.email }}</p>
+      <span class="membro-desde">Membro desde {{ usuario.criadoEm | date:'MMM yyyy' }}</span>
+    </div>
+
+    <!-- Dados do banco impressos na tela -->
+    <section class="info-section" aria-label="Dados do perfil salvos">
+      <h3 class="section-title">Dados do Banco de Dados</h3>
+
+      <div class="data-card">
+        <div class="data-row">
+          <span class="data-label">ID:</span>
+          <span class="data-value">{{ usuario.id }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Nome:</span>
+          <span class="data-value">{{ usuario.nome }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">E-mail:</span>
+          <span class="data-value">{{ usuario.email }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Piloto favorito:</span>
+          <span class="data-value">{{ usuario.favoriteDriver || '—' }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Equipe favorita:</span>
+          <span class="data-value">{{ usuario.favoriteTeam || '—' }}</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Cadastrado em:</span>
+          <span class="data-value">{{ usuario.criadoEm | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edição do perfil -->
+    <section class="edit-section" aria-label="Editar perfil">
+      <div class="section-header">
+        <h3 class="section-title">Editar Perfil</h3>
+        <button class="edit-toggle-btn"
+          (click)="editando = !editando"
+          [attr.aria-label]="editando ? 'Cancelar edição' : 'Editar perfil'"
+          [attr.aria-expanded]="editando">
+          <ion-icon [name]="editando ? 'checkmark-outline' : 'create-outline'" aria-hidden="true"></ion-icon>
+          {{ editando ? 'Cancelar' : 'Editar' }}
+        </button>
+      </div>
+
+      <form *ngIf="editando" (ngSubmit)="salvar()" class="edit-form" aria-label="Formulário de edição de perfil">
+
+        <div class="input-group">
+          <label for="nome-edit" class="input-label">Nome</label>
+          <ion-input
+            id="nome-edit"
+            name="nomeEdit"
+            type="text"
+            [(ngModel)]="nomeEdit"
+            aria-label="Editar nome"
+            aria-required="true"
+            class="f1-input"
+          ></ion-input>
+        </div>
+
+        <div class="input-group">
+          <label for="piloto-fav" class="input-label">Piloto favorito</label>
+          <ion-input
+            id="piloto-fav"
+            name="favoriteDriver"
+            type="text"
+            placeholder="Ex: Max Verstappen"
+            [(ngModel)]="favoriteDriver"
+            aria-label="Piloto favorito"
+            class="f1-input"
+          ></ion-input>
+        </div>
+
+        <div class="input-group">
+          <label for="equipe-fav" class="input-label">Equipe favorita</label>
+          <ion-input
+            id="equipe-fav"
+            name="favoriteTeam"
+            type="text"
+            placeholder="Ex: Ferrari"
+            [(ngModel)]="favoriteTeam"
+            aria-label="Equipe favorita"
+            class="f1-input"
+          ></ion-input>
+        </div>
+
+        <ion-button expand="block" type="submit" class="f1-btn" aria-label="Salvar alterações do perfil">
+          <ion-icon name="checkmark-outline" aria-hidden="true"></ion-icon>
+          Salvar Alterações
+        </ion-button>
+      </form>
+    </section>
+
+  </div>
+
+</ion-content>

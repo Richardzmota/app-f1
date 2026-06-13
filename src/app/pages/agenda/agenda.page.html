@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="dark">
+    <ion-title class="f1-title">Agenda 2026</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding f1-content">
+  <ion-header collapse="condense">
+    <ion-toolbar color="dark">
+      <ion-title size="large" class="f1-title">Agenda 2026</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="f1-races">
+    <ion-card *ngFor="let race of races" class="f1-card" [class.completed]="race.completed">
+      <ion-card-header>
+        <div class="header-content">
+          <ion-badge [color]="race.completed ? 'medium' : 'danger'" class="round-badge">
+            R{{ race.id }}
+          </ion-badge>
+          <div class="date-container">
+            <ion-icon [name]="race.completed ? 'checkmark-circle-outline' : 'time-outline'"></ion-icon>
+            <span>{{ race.date | date:'dd MMM yyyy' }}</span>
+          </div>
+        </div>
+        <ion-card-title class="race-title">{{ race.name }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="circuit-info">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ race.circuit }} - <strong>{{ race.country }}</strong></span>
+        </div>
+        <div class="winner-info" *ngIf="race.winner">
+          <ion-icon name="trophy-outline" color="warning"></ion-icon>
+          <span>Winner: <strong>{{ race.winner }}</strong></span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
